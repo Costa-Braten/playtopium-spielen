@@ -95,5 +95,5 @@ let klopfer = 0; $('#klopfen').onclick = async () => { Stimme.wach(); klopfer++;
   Szene.buecher(voll()); if (!S.nr) return frag('Hey. Schön, dass du klopfst.'); if (S.nr >= FRAGEN.length) return amEnde('Du bist wieder da!'); return frag('Du bist wieder da! Wir waren mittendrin.', 'freude'); };
 const nr = window.PLAYTOPIUM_ORT ?? Math.floor(Math.random() * (Szene.orte || 1));
 if (window.THREE) Szene.start($('#welt'), nr, BUECHER.map(b => b.farbe));
-await warte(120); $('#blende').className = 'weg'; Stimme.flug(); await Szene.anflug();
+await warte(120); $('#blende').className = 'weg'; await window.Ruf?.(); if (!window.Schiff) Stimme.flug(); await Szene.anflug();
 hinweis(Szene.ok ? 'Playtopium ist gelandet: ' + Szene.ort + '.' : 'Dein Browser zeigt die 3D-Welt nicht, reden könnt ihr trotzdem.'); $('#klopfen').hidden = false;

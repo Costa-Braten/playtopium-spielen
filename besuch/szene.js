@@ -283,7 +283,7 @@ const start = (leinwand, ortNr, farben) => {
     rotor.rotation.y += d * drehen * 16; dampfA.tick(d); glitzer.tick(d); gegen.position.set(trupp.position.x + 2.6, 3, -2); lampe.target.position.set(trupp.position.x, .9, .5); lampe.position.x = trupp.position.x - 2.6;
     // Kamera
     const wackel = ruhig ? 0 : 1; if (wo !== 'aussen' && !fliegt) { const D = abstand(wo === 'kueche' ? 4.3 : 3.8, 6.9); sicht.p.lerp(V(trupp.position.x + maus.x * .35 * wackel, 1.75 + maus.y * .15 * wackel, D), 1 - Math.exp(-d * 3)); sicht.z.lerp(V(trupp.position.x, kam.aspect < .8 ? 1.15 : 1.12, 0), 1 - Math.exp(-d * 3)); }
-    kam.position.copy(sicht.p); if (wo === 'aussen') { kam.position.x += Math.sin(zeit * .3) * .15 * wackel; kam.position.y += Math.sin(zeit * .43) * .08 * wackel; } kam.lookAt(sicht.z); Szene.nachTick?.(d);
+    kam.position.copy(sicht.p); if (wo === 'aussen') { kam.position.x += Math.sin(zeit * .3) * .15 * wackel; kam.position.y += Math.sin(zeit * .43) * .08 * wackel; } kam.lookAt(sicht.z); Szene.nachTick?.(d); Szene.schiffTick?.(d);
   };
   let bildNr = 0, alt = 0, traege = .016, stufe = 0; const male = now => { requestAnimationFrame(male); if (document.hidden) { alt = now; return; } const d = Math.min(.05, (now - alt) / 1000 || .016); alt = now; tick(d);
     traege = mix(traege, d, .03); if (traege > .034 && now > 6000 && stufe < 2) { stufe++; traege = .016; r.setPixelRatio([1, 1, .7][stufe]); groesse(); if (stufe === 2) r.shadowMap.enabled = false; }
@@ -310,6 +310,7 @@ const start = (leinwand, ortNr, farben) => {
     ruehren(ja) { rueht = ja; haltung = ja ? 'kochen' : 'ruhe'; },
     async fertig() { rueht = false; haltung = 'jubel'; laune = 'freude'; schachtel.visible = true; schachtel.scale.setScalar(.01); for (let i = 0; i < 60; i++) glitzer.puff(V(KX, 1.2, 1.75), V(zuf(-2.4, 2.4), zuf(1.5, 4.5), zuf(-1, 1.5)), farben[i % 6], .32, 1.7, true); await lauf(1.6, t => { schachtel.position.set(KX, 1 + t * 1.15, 2.3); schachtel.scale.setScalar(.01 + t * .8); }, feder); },
   });
+  window.Schiff?.({ T, r, aussen, schiff, rumpf, rotor, tuerRahmen, angel, guck, dampfA, sicht, lauf, fahrt, abstand, lider, O, ortNr, ruhig, maus, setzeDrehen: x => { drehen = x; }, lage: () => ({ wo, zeit }) });
   window.Kulisse?.({ T, r, innen, aussen, lampe, gegen, trupp, wesen, koerper, auge, arme, buch3, kessel, suppe, loeffel, stube, kueche, kissen, lage: () => ({ haltung, geste: geste?.n || null, laune, wo, zeit, rueht }) });
   requestAnimationFrame(male);
 };

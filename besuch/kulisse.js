@@ -4,12 +4,8 @@
 {
 const PFAD = 'modelle/', klein = Math.min(innerWidth, innerHeight) < 600 || (navigator.deviceMemory || 8) < 4;
 
-window.Kulisse = async s => {
-  const { T, r, innen, aussen, lampe, gegen, trupp, wesen, koerper, auge, arme, buch3, kessel, suppe, loeffel, stube, kueche } = s;
-  const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), kl = T.MathUtils.clamp, mix = T.MathUtils.lerp, zuf = (a, b) => a + Math.random() * (b - a), KX = kueche.position.x;
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, zahm = (k, d) => 1 - Math.exp(-k * d);
-
-  // ---------- Laden
+// Laden: Modelle und Bilder aus modelle/, auch für schiff.js
+const Lader = window.Lader = T => {
   const hole = async (n, art) => { const a = await fetch(PFAD + n); if (!a.ok) throw Error(n + ' ' + a.status); return a[art](); };
   const FELDER = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, ZAHL = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
   const modell = async n => { const b = await hole(n + '.glb', 'arrayBuffer'), l = new DataView(b).getUint32(12, true), js = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, l))), ab = 28 + l, aus = {};
@@ -20,6 +16,14 @@ window.Kulisse = async s => {
   const bild = async (n, farbe, max = 4096) => { const b = await hole(n + '.webp', 'blob'); let i = await createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none' }); if (i.width > max) i = await createImageBitmap(i, { resizeWidth: max, resizeHeight: max, resizeQuality: 'high' });
     const t = new T.Texture(i); t.flipY = false; t.colorSpace = farbe ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = klein ? 2 : 8; t.needsUpdate = true; return t; };
   const netz = (g, m, wo, schatten = true) => { const n = new T.Mesh(g, m); n.castShadow = n.receiveShadow = schatten; wo?.add(n); return n; };
+  return { hole, modell, bild, netz }; };
+
+window.Kulisse = async s => {
+  const { T, r, innen, aussen, lampe, gegen, trupp, wesen, koerper, auge, arme, buch3, kessel, suppe, loeffel, stube, kueche } = s;
+  const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), kl = T.MathUtils.clamp, mix = T.MathUtils.lerp, zuf = (a, b) => a + Math.random() * (b - a), KX = kueche.position.x;
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, zahm = (k, d) => 1 - Math.exp(-k * d);
+
+  const { hole, modell, bild, netz } = Lader(T);
 
   // ---------- Licht des Ortes
   const sonne = aussen.children.find(o => o.isDirectionalLight), dunst = aussen.fog.color, hell = dunst.r * .3 + dunst.g * .6 + dunst.b * .1, tagfarbe = sonne.color.clone().lerp(dunst, .45), tag = new T.Color().copy(tagfarbe).multiplyScalar(.55 + hell * .75);
