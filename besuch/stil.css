@@ -1,0 +1,130 @@
+/* Playtopium: Gespräch mit dem Wesen */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#2a1068;color:#241046;font:500 17px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffd95e;outline-offset:3px}
+#welt{position:fixed;inset:0;width:100%;height:100%;display:block}
+#blende{position:fixed;inset:0;background:#2a1068;pointer-events:none;transition:opacity .7s}
+#blende.warm{background:#ffdf9e}
+#blende.weg{opacity:0}
+body>header{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:3}
+.rund{width:44px;height:44px;border-radius:50%;background:#fffaf0e6;display:grid;place-items:center}
+.rund svg{width:24px;fill:none;stroke:#241046;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ton[aria-pressed=false] .wellen{display:none}
+#ton[aria-pressed=false]{opacity:.65}
+main{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:66px 14px max(14px,env(safe-area-inset-bottom))}
+main>*{pointer-events:auto}
+#blase{position:relative;width:min(560px,100%);max-height:35vh;overflow:auto;background:#fffaf0;border-radius:30px 26px 32px 24px;padding:16px 22px;box-shadow:0 10px 30px #24104633;animation:auf .45s cubic-bezier(.3,1.6,.5,1)}
+#blase p{margin:0}
+#spiegel:not(:empty)+#frage:not(:empty){margin-top:8px}
+#spiegel{color:#5b4a78;font-size:16px}
+#frage{font-weight:800;font-size:19px;line-height:1.32;text-wrap:pretty}
+#blase.denkt #frage::after{content:"";display:inline-block;width:2.2em;height:.5em;margin-left:.3em;background:radial-gradient(circle,#8a3ff0 45%,#0000 50%) 0/.72em 100%;animation:punkte 1.2s steps(4) infinite;clip-path:inset(0 100% 0 0)}
+@keyframes punkte{to{clip-path:inset(0 0 0 0)}}
+@keyframes auf{from{transform:translateY(12px) scale(.85);opacity:0}}
+#hinweis{margin:auto auto 10px;padding:6px 14px;border-radius:14px;background:#241046d9;color:#fff;font-size:15px;max-width:min(480px,100%);text-align:center}
+body[data-ort=laden] #hinweis{margin-bottom:max(calc(7vh + 58px),92px)}
+dialog .zart{background:#24104614}
+#hinweis:empty{display:none}
+#steuer{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+#mitschrift{margin:0;width:100%;max-height:4.6em;overflow:auto;background:#241046d9;color:#fff;border-radius:18px;padding:10px 16px;font-size:16px}
+#mitschrift i{opacity:.65;font-style:normal}
+#knoepfe{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#knoepfe:empty{display:none}
+.voll,.zart{min-height:46px;padding:10px 20px;border-radius:23px;font-weight:800}
+.voll{background:#7b3fbf;color:#fff}
+.voll.gold{background:#ffd95e;color:#241046}
+.zart{background:#fffaf0;color:#241046}
+.voll:hover,.zart:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+#tippen{width:100%;display:flex;gap:8px;align-items:flex-end}
+#feld{flex:1;font:inherit;color:inherit;background:#fffaf0;border:0;border-radius:20px;padding:12px 16px;resize:none;max-height:26vh}
+#mikro{width:84px;height:84px;border-radius:50%;background:#fffaf0;display:grid;place-items:center;box-shadow:0 8px 24px #24104655;transition:transform .15s}
+#mikro:active{transform:scale(.93)}
+#mikro i{width:52px;height:52px;border-radius:50%;background:#e8488a;transition:.25s}
+#mikro.an i{width:30px;height:30px;border-radius:8px}
+#mikro.an{animation:puls 1.5s infinite}
+@keyframes puls{from{box-shadow:0 0 0 0 #e8488acc}to{box-shadow:0 0 0 26px #e8488a00}}
+#leise{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#leise button{min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;font-weight:700;color:#fff;background:#24104699}
+#klopfen{position:fixed;left:50%;bottom:max(7vh,24px);transform:translateX(-50%);z-index:2;min-height:58px;padding:0 32px;border-radius:30px;background:#ffd95e;color:#241046;font:400 26px/1 "Henny Penny",cursive;box-shadow:0 8px 24px #24104655;white-space:nowrap}
+/* Seiten: Buch, Gericht, Tisch */
+dialog{border:0;padding:0;margin:auto;width:min(860px,100%);max-width:100%;max-height:100%;height:auto;background:#fffaf0;color:#241046;border-radius:26px;overflow:auto}
+dialog::backdrop{background:#241046b3}
+dialog>div{padding:24px clamp(18px,4vw,40px) 34px}
+.kopf{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}
+dialog h1,dialog h2{font-family:"Henny Penny",cursive;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+dialog h1{font-size:clamp(32px,6vw,46px)}
+dialog h2{font-size:25px;margin:28px 0 8px}
+dialog p{margin:6px 0;max-width:66ch}
+.zu{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#24104614;font-weight:700}
+.reiter{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 16px;padding:4px}
+.reiter button{flex:none;min-height:44px;padding:0 15px;border-radius:14px 14px 4px 4px;background:var(--f);color:#fff;font-weight:700;font-size:15px;opacity:.62}
+.reiter button[aria-selected=true]{opacity:1;box-shadow:0 4px 0 #ffd95e}
+.eintrag{padding:12px 0;border-top:1px solid #24104622}
+.eintrag b{display:block;font-size:15px;color:#6a4d92}
+.eintrag textarea{width:100%;border:0;background:none;font:inherit;color:inherit;padding:2px 0;resize:none;field-sizing:content}
+.eintrag.leer{color:#6a5a86}
+.fakten{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.fakten li{background:#ffd95e;border-radius:14px;padding:6px 14px;font-weight:700}
+dialog ol,dialog ul:not(.fakten){padding-left:1.3em;margin:6px 0;max-width:66ch}
+dialog li{margin:5px 0}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.karte{aspect-ratio:63/88;border-radius:14px;background:#fff;border:7px solid var(--f);padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto;font-size:14px;line-height:1.35}
+.karte b{font:400 19px/1.1 "Henny Penny",cursive}
+.karte small{margin-top:auto;font-size:13px;color:#6a5a86}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.ergaenzt{background:#efe3ff;border-radius:18px;padding:14px 18px;margin-top:24px}
+.stapel{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0}
+.stapel button{width:112px;aspect-ratio:63/88;border-radius:14px;background:var(--f);color:#fff;font:400 18px/1.1 "Henny Penny",cursive;padding:8px;box-shadow:4px 4px 0 #fff,5px 5px 0 1px var(--f)}
+.gezogen{width:min(270px,80vw);margin:14px auto;font-size:18px}
+.gezogen .karte{font-size:18px;padding:18px}
+.gezogen .karte b{font-size:28px}
+.punkte{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.punkte div{display:flex;align-items:center;gap:6px;background:#2410460f;border-radius:16px;padding:6px 8px}
+.punkte input{flex:1;font:inherit;font-weight:700;border:0;background:none;color:inherit;width:60px}
+.punkte button{width:44px;height:44px;border-radius:50%;background:#fff;font-weight:800;font-size:20px}
+.punkte output{font-weight:800;min-width:1.4em;text-align:center}
+.uhr{font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){dialog{height:100%;border-radius:0}}
+@media(max-height:620px){main{padding-top:14px}#blase{max-height:42vh;padding:12px 18px}#mikro{width:64px;height:64px}#mikro i{width:40px;height:40px}}
+@media(min-width:900px) and (max-height:900px){#blase{align-self:flex-start;margin-left:4vw;width:min(400px,30vw);max-height:60vh}main{padding-top:9vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Worauf die Frage zielt */
+#ziel{display:inline-block;margin:0 0 6px!important;padding:2px 11px;border-radius:11px;background:var(--f);color:#fff;font-size:14px;font-weight:700}
+/* Zutaten: jedes Buch ein Einband mit Rücken */
+.zutaten{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;margin:16px 0}
+.zutat{display:flex;flex-direction:column;gap:6px;text-align:left;min-height:138px;padding:14px 16px 12px 30px;border-radius:6px 14px 14px 6px;color:#fff;background:linear-gradient(90deg,#0000 14px,#0000004d 14px 17px,#0000 17px),var(--f);box-shadow:inset 0 0 0 2px #ffffff2b,inset 0 -26px 40px #00000030}
+.zutat b{font:400 25px/1.05 "Henny Penny",cursive}
+.zutat span{font-size:15px;line-height:1.35}
+.zutat small{margin-top:auto;font-size:14px;font-weight:700;background:#1b123080;border-radius:8px;padding:4px 9px;align-self:flex-start}
+.zutat.bereit small{background:#ffd95e;color:#241046}
+.zutat:hover{filter:brightness(1.07)}
+.eintrag .zu{margin-top:6px}
+/* Karten im Gewand des Spiels */
+.karte{border:3px solid var(--f);background:var(--g);color:var(--s);border-radius:var(--e);padding:0 0 8px;gap:0;font-family:var(--xf),Manrope,sans-serif;overflow:hidden auto}
+.karte header{position:static;display:flex;gap:6px;align-items:center;justify-content:space-between;background:var(--f);color:var(--l);padding:8px 10px;min-height:52px}
+.karte b{font:400 18px/1.1 var(--tf),"Henny Penny",cursive;overflow-wrap:anywhere;hyphens:auto}
+.karte svg{width:38px;height:38px;flex:none;background:var(--g);border-radius:min(8px,var(--e));padding:3px}
+.karte p{margin:0;padding:10px}
+.karte small{padding:0 10px;color:inherit;opacity:.8}
+.gezogen .karte{padding:0 0 12px}.gezogen .karte b{font-size:26px}.gezogen .karte svg{width:64px;height:64px}
+.ruecken{aspect-ratio:63/88;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:var(--e);background:var(--m),var(--f);background-color:var(--f);color:var(--l);text-align:center}
+.ruecken svg{width:62%}
+.ruecken b{font:400 19px/1.1 var(--tf),"Henny Penny",cursive}
+.stapel .ruecken{width:132px;background:var(--m),var(--f);background-color:var(--f);color:var(--l);border-radius:var(--e)}
+.probe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;max-width:600px}
+.toepfe{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+.toepfe span{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700}
+.toepfe span::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 1px #24104633}
+.anprobe{border-top:1px solid #24104622;padding-top:4px}
+.reife{list-style:none;padding-left:0!important}
+.klein{min-height:44px;padding:8px 14px;font-size:15px}
+@media(max-width:480px){.probe{grid-template-columns:repeat(2,minmax(0,1fr))}.probe>:nth-child(3){display:none}}
+#kochen{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#fffaf0e6;font-weight:800;font-size:16px}
+#kochen svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#kochstand{font-size:14px;font-weight:700;color:#6a4d92}
+#kochen.reif{background:#ffd95e}#kochen.reif #kochstand{color:#241046}
+@media(max-height:620px) and (max-width:899px){main{padding-top:62px}}

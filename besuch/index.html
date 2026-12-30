@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zu Besuch bei Playtopium</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="besuch.css">
+</head>
+<body data-ort="laden">
+<canvas id="welt" aria-hidden="true"></canvas>
+<div id="blende"></div>
+<header>
+  <a id="heim" href="../">Alle Spiele</a>
+  <button id="ton" class="rund" aria-pressed="true" title="Ton an oder aus" aria-label="Ton"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="wellen" d="M16 8.5a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12"/></svg></button>
+</header>
+<main>
+  <div id="blase" hidden><p id="ziel" hidden></p><p id="spiegel"></p><p id="frage" aria-live="polite"></p></div>
+  <p id="hinweis" role="status"></p>
+  <section id="steuer">
+    <div id="knoepfe"></div>
+    <div id="tippen" hidden><textarea id="feld" rows="2" maxlength="600" placeholder="Schreib einfach drauflos …" aria-label="Deine Antwort"></textarea><button id="senden" class="voll">Erzählen</button></div>
+    <div id="leise" hidden><button id="weiter">Überspringen</button><button id="wer">Wer bist du?</button></div>
+  </section>
+</main>
+<button id="klopfen" hidden>Anklopfen</button>
+<dialog id="blatt" aria-label="Dein Spielblatt"><div id="blattinhalt"></div></dialog>
+<script src="vertraeglich.js"></script>
+<script src="three.min.js"></script>
+<script src="rubriken.js"></script>
+<script src="kulisse.js"></script>
+<script src="szene.js"></script>
+<script src="stimme.js"></script>
+<script type="module" src="besuch.js"></script>
+</body>
+</html>

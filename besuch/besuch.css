@@ -1,0 +1,41 @@
+/* Zusätze für die öffentliche Fassung. Schriften liegen bei uns, nichts kommt von Dritten. */
+@font-face{font-family:"Henny Penny";src:url(schriften/HennyPenny.ttf);font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(schriften/NunitoSans-600.ttf);font-display:swap}
+@font-face{font-family:Manrope;font-weight:700 800;src:url(schriften/NunitoSans-800.ttf);font-display:swap}
+body>header{left:12px;justify-content:space-between;align-items:center;pointer-events:none}
+body>header>*{pointer-events:auto}
+#heim{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#fffaf0e6;color:#241046;font-weight:700;font-size:15px;text-decoration:none}
+#blase{cursor:pointer}
+#tippen{align-items:stretch;flex-direction:column}
+#senden{align-self:center;min-width:180px}
+.zu{min-height:44px;padding:0 16px;border-radius:22px;background:#24104614;font-weight:700;font-size:15px;white-space:nowrap}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+dialog p{margin:0 0 8px;text-wrap:pretty}
+.rubrik{border-left:6px solid var(--f);padding-left:16px;margin:26px 0;break-inside:avoid}
+.rubrik h2{margin:0 0 2px;color:var(--f)}
+.zeile{display:block;margin-top:12px;break-inside:avoid}
+.zeile span{display:block;font-weight:700;font-size:16px}
+.zeile textarea,.passage input{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid #24104640;border-radius:12px;padding:10px 12px;resize:none;margin-top:4px;overflow:hidden}
+.passage{display:grid;gap:10px;background:#f3ecfa;border-radius:20px;padding:18px;margin-top:10px}
+.passage p{margin:0}.passage p:empty{display:none}
+.passage a{color:inherit;justify-self:start;padding:8px 0}
+.druck{display:none;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog .zeile .druck{max-width:none}
+@page{size:A4;margin:16mm}
+@media print{
+  dialog>div{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body>*:not(dialog),.nurschirm,.zu,dialog::backdrop{display:none!important}
+  dialog[open]{position:static;display:block;width:auto;max-height:none;overflow:visible;background:#fff;border-radius:0}
+  .zeile textarea{display:none}
+  .zeile .druck{display:block;border-bottom:1px solid #999;padding:4px 0;min-height:3.2em}
+  .rubrik{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:14px 0}
+}
+.wert .leiste{margin:8px 0 6px}
+.wert button{min-height:44px;padding:0 16px;border-radius:22px;background:#fff;border:1.5px solid #24104640;font-weight:700;font-size:15px}
+.wert button[aria-pressed=true]{background:#241046;color:#fff;border-color:#241046}
+/* Mit Tastatur zählt der Platz: nur Frage, Textfeld und Erzählen. */
+.tastatur main{padding-top:10px;padding-bottom:8px}
+.tastatur>header,.tastatur #leise,.tastatur #spiegel,.tastatur #ziel{display:none!important}
+.tastatur #blase{max-height:none;flex:0 1 auto;padding:12px 18px}
+.tastatur #frage{margin-top:0!important;font-size:17px}
