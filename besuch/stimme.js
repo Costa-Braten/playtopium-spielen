@@ -43,8 +43,9 @@ const party = laut => { musik?.halt(); if (!los()) return; const g = ctx.createG
 const kratz = (t, d, laut, f0, f1, ziel = aus) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = weiss; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); huelle(g, t, laut, d * .15, d); s.connect(f).connect(g).connect(ziel); s.start(t); s.stop(t + d + .1); };
 const scheppern = (t, n, laut) => { for (let i = 0; i < n; i++) { const f = 1700 + Math.random() * 3800; ton(f, t + Math.pow(Math.random(), 1.6) * .7, .05 + Math.random() * .12, laut * Math.random(), 'triangle', f * .97); } };
 
+// Die Bordmusik läuft auch stumm weiter, damit sie beim Wiedereinschalten noch da ist.
 window.Stimme = {
-  wach: los, get an() { return an; }, set an(x) { an = x; if (!x && ctx) { musik?.halt(); schweig(); } if (aus) aus.gain.setTargetAtTime(x ? .9 : 0, ctx.currentTime, .05); },
+  wach: los, get an() { return an; }, set an(x) { an = x; if (!x && ctx) schweig(); if (aus) aus.gain.setTargetAtTime(x ? .9 : 0, ctx.currentTime, .05); },
   arten: Object.fromEntries(Object.entries(NAMEN).map(([k, [name, art]]) => [k, { name, art }])), get art() { return art; },
   set art(x) { if (!NAMEN[x]) return; art = x; lade(x); if (ctx) entpacke(); try { localStorage.setItem('playtopium-stimme-2', x); } catch { } },
   bereit: async () => { los(); await lade(art); for (let i = 0; i < 60 && !(plan && bereit[art]); i++) await new Promise(o => setTimeout(o, 50)); return !!bereit[art]; },
@@ -77,12 +78,12 @@ window.Stimme = {
     const y = t + stille + .2; sag('oh', stille + .15, 1.2); ton(880, y + .33, .5, .1, 'sine', 240);
     // Bremsdüsen unter den Stiefeln
     const z = t + duesen; kratz(z, dauer - duesen - .1, .3, 380, 950); wind(z, dauer - duesen, .4, 90, 240); ton(48, z, dauer - duesen, .5, 'sawtooth', 74); },
-  plumps() { if (!los() || !an) return; const t = ctx.currentTime; ton(110, t, .55, .8, 'sine', 32); ton(62, t, .28, .5, 'square', 30); kratz(t, .4, .55, 420, 110); kratz(t + .03, 1.5, .2, 2600, 5200); scheppern(t + .04, 16, .09);
+  plumps() { if (!los()) return; if (!an) return party(.42); const t = ctx.currentTime; ton(110, t, .55, .8, 'sine', 32); ton(62, t, .28, .5, 'square', 30); kratz(t, .4, .55, 420, 110); kratz(t + .03, 1.5, .2, 2600, 5200); scheppern(t + .04, 16, .09);
     for (let i = 0; i < 4; i++) ton(300 - i * 34, t + .14 + i * .15, .15, .17 / (1 + i * .5), 'triangle', 130 + i * 8);
     [50, 53, 56, 62].forEach(n => orgel(n, t + .72, .34, .045, aus)); [50, 53, 57, 62, 65].forEach(n => orgel(n, t + 1.14, .95, .045, aus)); for (let i = 0; i < 5; i++) ton(2900 - i * 120, t + 2.2 + i * i * .13, .03, .05, 'triangle'); party(.42); },
   landung() { Stimme.plumps(); },
   // Erstes Klopfen: die Musik bricht ab. Etwas atmet hinter der Tür.
-  lauern() { if (!los() || !an) return; const t = ctx.currentTime; if (musik) { musik.halt(.05); kratz(t + .02, .28, .22, 1900, 500); ton(500, t + .02, .26, .06, 'sawtooth', 120); }
+  lauern() { if (!los()) return; if (!an) return void musik?.halt(.05); const t = ctx.currentTime; if (musik) { musik.halt(.05); kratz(t + .02, .28, .22, 1900, 500); ton(500, t + .02, .26, .06, 'sawtooth', 120); }
     const g = ctx.createGain(), l = ctx.createOscillator(), h = ctx.createGain(), q = ctx.createBiquadFilter(), s = t + .75; g.gain.setValueAtTime(.0001, s); g.gain.linearRampToValueAtTime(.27, s + .7); g.gain.linearRampToValueAtTime(.18, s + 1.5); g.gain.linearRampToValueAtTime(.0001, s + 2.8); const z = ctx.createGain(); z.gain.value = .55; l.frequency.setValueAtTime(21, s); l.frequency.linearRampToValueAtTime(13, s + 2.8); h.gain.value = .45; l.connect(h).connect(z.gain); q.type = 'lowpass'; q.frequency.setValueAtTime(240, s); q.frequency.linearRampToValueAtTime(640, s + .9); q.frequency.linearRampToValueAtTime(170, s + 2.8); q.Q.value = 3; for (const f of [41, 43.3, 61.5]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, s); o.frequency.linearRampToValueAtTime(f * .8, s + 2.8); o.connect(q); o.start(s); o.stop(s + 2.9); } q.connect(z).connect(g); g.connect(aus); g.connect(weit); l.start(s); l.stop(s + 2.9);
     ton(1245, s + .15, 2.2, .022, 'sine', 1175, weit); ton(1319, s + .15, 2.2, .022, 'sine', 1245, weit); kratz(s + .1, .5, .05, 3000, 900); },
   // Zweites Klopfen: es hat dich erkannt
